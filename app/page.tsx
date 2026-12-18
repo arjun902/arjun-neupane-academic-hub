@@ -77,6 +77,17 @@ export default function Home() {
           aria-hidden="true"
           fill="none"
         >
+          <defs>
+            <linearGradient
+              id="signal-colors"
+              gradientUnits="userSpaceOnUse"
+              x2="1440"
+            >
+              <stop offset="0.38" stopColor="var(--aqua)" />
+              <stop offset="0.72" stopColor="var(--blue)" />
+              <stop offset="1" stopColor="#5845eb" />
+            </linearGradient>
+          </defs>
           {Array.from({ length: 34 }, (_, i) => (
             <path
               key={i}
@@ -130,7 +141,11 @@ export default function Home() {
         />
         <div className="grid-three">
           {highlights.map((item) => (
-            <Link key={item.href} href={item.href} className="highlight">
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`highlight highlight-${item.image}`}
+            >
               <Image
                 className="highlight-art"
                 src={asset("/assets/" + item.image + ".svg")}

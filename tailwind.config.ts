@@ -9,14 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#283950",
-        muted: "#506078",
-        navy: "#102340",
-        teal: "#2057ce",
-        "teal-deep": "#2057ce",
-        gold: "#B08D57",
-        line: "#dfe6f0",
-        paper: "#f6f9fd",
+        ink: "#243959",
+        muted: "#455b78",
+        navy: "#0a214b",
+        cobalt: "#1555e8",
+        teal: "#00716e",
+        "teal-deep": "#005855",
+        gold: "#ffad14",
+        line: "#d6e4f4",
+        paper: "#eff7ff",
       },
       fontFamily: {
         serif: ["Georgia", "Times New Roman", "serif"],
