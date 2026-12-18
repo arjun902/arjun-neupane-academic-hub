@@ -4,32 +4,18 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://arjun902.github.io/arjun-neupane-academic-hub"
-).replace(/\/$/, "");
+import { site } from "@/content/site";
+import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`${siteUrl}/`),
-  title: {
-    default: "Arjun Neupane | Teaching, Research & Academic Resources",
-    template: "%s | Arjun Neupane",
-  },
-  description:
-    "Course resources and information about the teaching, research, and workshops of Arjun Neupane in Kathmandu.",
-  keywords: [
-    "Arjun Neupane",
-    "BCA course resources",
-    "BSc CSIT course resources",
-    "BE Computer Engineering course resources",
-    "computer engineering education",
-    "Kathmandu",
-  ],
+  metadataBase: new URL(`${site.url}/`),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: profile.name, url: site.url + "/profile/" }],
   openGraph: {
-    title: "Arjun Neupane | Academic Hub",
-    description:
-      "Course resources and information about the teaching and research of Arjun Neupane.",
-    images: [`${siteUrl}/assets/arjun-neupane-profile.webp`],
+    title: site.name,
+    description: site.description,
+    images: [site.url + profile.photo],
     type: "website",
   },
 };

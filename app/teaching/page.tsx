@@ -10,9 +10,9 @@ export const metadata = pageMetadata(
 export default function Teaching() {
   return (
     <PageShell
-      eyebrow="Teaching collections"
-      title="A clear path to your course."
-      description="Choose your program, select a semester, and open a subject to find its available resources."
+      eyebrow="Teaching"
+      title="Courses by program"
+      description="Choose your program and semester to find subject outlines, references, and lab materials."
     >
       <div className="grid-three">
         {programmes.map((p) => (
@@ -24,7 +24,7 @@ export default function Teaching() {
       </div>
       <div className="mt-8">
         <Link className="text-link" href="/teaching/discrete-mathematics">
-          Supplementary collection: Discrete Mathematics →
+          Discrete Mathematics (supplementary) →
         </Link>
       </div>
       <div className="actions">

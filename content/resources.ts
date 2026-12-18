@@ -12,7 +12,7 @@ export const resources: Resource[] = [
       "Two practical exercise sets covering pointers, dynamic allocation and structures. PDF, 1 page.",
     fileUrl:
       "/resources/bca/semester-2/c-programming/labs/pointer-and-structure-lab-sheets.pdf",
-    credit: "Arjun Neupane teaching collection",
+    credit: "BCA · Semester 2",
     tags: ["pointers", "structures", "arrays", "lab"],
     type: "Lab",
     status: "published",
@@ -33,11 +33,11 @@ export const resources: Resource[] = [
   {
     id: "c-reference",
     subject: "c-programming",
-    title: "GNU C reference manual",
+    title: "C language reference",
     description:
       "Language reference for declarations, expressions, functions and program structure.",
-    externalUrl: "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html",
-    credit: "GNU",
+    externalUrl: "https://en.cppreference.com/w/c.html",
+    credit: "cppreference.com",
     tags: ["syntax", "functions", "pointers", "arrays"],
     type: "Reference",
     status: "published",
@@ -135,7 +135,7 @@ export const resources: Resource[] = [
     title: "IBM Quantum Learning",
     description:
       "Learning resources on quantum information, circuits and computation.",
-    externalUrl: "https://learning.quantum.ibm.com/",
+    externalUrl: "https://quantum.cloud.ibm.com/learning/en",
     credit: "IBM Quantum",
     tags: ["qubits", "gates", "circuits"],
     type: "Reference",
@@ -171,7 +171,7 @@ export const resources: Resource[] = [
     title: "Web Security Testing Guide",
     description:
       "OWASP guidance for structured security testing within an authorised scope.",
-    externalUrl: "https://owasp.org/www-project-web-security-testing-guide/",
+    externalUrl: "https://owasp.org/projects/web-security-testing-guide",
     credit: "OWASP",
     tags: ["web", "security", "testing"],
     type: "Reference",

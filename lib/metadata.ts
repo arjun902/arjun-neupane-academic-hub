@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 export function pageMetadata(
   title: string,
@@ -7,7 +8,7 @@ export function pageMetadata(
 ): Metadata {
   const url = `${site.url}${path === "/" ? "/" : path.replace(/\/$/, "") + "/"}`;
   return {
-    title,
+    title: path === "/" ? { absolute: `${profile.name} | ${title}` } : title,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -15,8 +16,20 @@ export function pageMetadata(
       description,
       url,
       type: "website",
-      images: [`${site.url}/assets/arjun-neupane-profile.webp`],
+      images: [
+        {
+          url: site.url + profile.photo,
+          alt: profile.name,
+          width: 1244,
+          height: 1600,
+        },
+      ],
     },
-    twitter: { card: "summary", title, description },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+      images: [site.url + profile.photo],
+    },
   };
 }

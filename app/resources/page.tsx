@@ -9,9 +9,9 @@ export const metadata = pageMetadata(
 export default function Resources() {
   return (
     <PageShell
-      eyebrow="Open learning library"
-      title="Find a useful starting point."
-      description="Search course collections, learning references and study guidance."
+      eyebrow="Student resources"
+      title="Search course materials"
+      description="Find a subject, lab sheet, or reference by keyword or filter by program and semester."
     >
       <ResourceSearch />
     </PageShell>

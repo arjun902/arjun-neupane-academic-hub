@@ -54,7 +54,6 @@ export interface Profile {
   certifications: Certification[];
   skills: SkillGroup[];
   achievements: Achievement[];
-  snapshot: { title: string; description: string }[];
 }
 export interface Semester {
   number: number;
@@ -109,6 +108,7 @@ export interface ResearchInterest {
   description: string;
 }
 export interface ResearchProject {
+  id: string;
   title: string;
   description: string;
   status: string;

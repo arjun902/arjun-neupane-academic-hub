@@ -12,7 +12,7 @@ export default function Publications() {
     <PageShell
       eyebrow="Scholarly work"
       title="Thesis & publications"
-      description="Scholarly work with its document type clearly identified. The MSc thesis is listed below; no journal or conference publication records have been supplied."
+      description="My master’s thesis in Information and Communication Engineering at Pulchowk Campus, Tribhuvan University."
     >
       {publications.length ? (
         <PublicationList items={publications} />

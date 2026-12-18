@@ -14,7 +14,9 @@ The redesigned public site is independent of Supabase. Validate it with:
 
 The pointer/structure handout was inspected using text extraction and a rendered full-page image. It contains exercise prompts, not actual student records.
 
-Interactive browser testing, screen-reader testing and Lighthouse have not been performed: the connected computer-use inventory returned no apps or browsers. Do not interpret static checks as those tests. Responsive styles cover mobile/tablet/desktop, keyboard focus, menu Escape, reduced motion and print, but require a manual browser pass when available.
+Tested the GitHub Pages export locally in Chrome using Playwright at widths from 320 to 1440 pixels. Checks covered the mobile menu and Escape key, profile navigation, research anchors, resource filters, the lab file link and copying a thesis citation. Automated axe checks covered Home, Profile, Research, Contact, Teaching, Students, BCA C Programming, Publications and Resources. Screen-reader and Lighthouse tests remain outside this check.
+
+Use `npm run build:pages` for local Pages builds. The script normalizes nested Next.js route payloads on Windows so the static files match browser prefetch URLs. The export verifier checks project paths and fragment links.
 
 No Supabase project is connected. Backend policy tests use isolated local fixtures, not a live production service; actual private admin sign-in/upload is not represented as verified.
 

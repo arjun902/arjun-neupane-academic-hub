@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#14283F"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="29" fill="#FFFFFF">AN.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2259D5"/><g transform="translate(6 13)" fill="white"><path d="M0 35 15 3h7l15 32h-8L18.5 12 8 35H0Z"/><path d="M14 35l3.3-7.5h5L26 35H14ZM26 3h7l11 19V3h7v32h-7.5L26 3Z"/></g></svg>

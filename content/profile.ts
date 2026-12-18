@@ -3,14 +3,15 @@ import { mastersThesis, processorProject } from "./projects";
 
 // Owner-provided résumé is the primary source for roles and dates.
 // LinkedIn supplements certifications; reconciliation notes are in docs/PROFILE_SOURCES.md.
+export const linkedInUrl = "https://www.linkedin.com/in/er-arjun-neupane/";
 export const profile: Profile = {
   name: "Arjun Neupane",
   headline: "Lecturer · Electronics & Communication Engineer · Researcher",
   location: "Kathmandu, Nepal",
   summary:
-    "Arjun Neupane is a lecturer and electronics and communication engineer with an MSc in Information and Communication Engineering, awarded with distinction by Pulchowk Campus, Tribhuvan University. He teaches BCA and CSIT courses, develops practical learning materials and assessment rubrics, and mentors student projects. His academic and engineering work spans quantum information, FPGA processor design and space systems.",
+    "I teach computer science in the BCA and CSIT programs in Kathmandu. My classes pair theory with practical work, from writing C programs to testing digital circuits. I also mentor student projects and design lab exercises. My engineering work has taken me from FPGA processor design to a balloon payload in Russia.",
   email: "arjunneupane433@gmail.com",
-  photo: "/assets/arjun-neupane-profile.webp",
+  photo: "/assets/arjun-neupane.jpeg",
   education: [
     {
       degree: "MSc in Information and Communication Engineering",
@@ -121,10 +122,10 @@ export const profile: Profile = {
     },
   ],
   links: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/er-arjun-neupane/" },
+    { label: "LinkedIn", url: linkedInUrl },
     {
       label: "GitHub",
-      url: "https://github.com/arjun902/arjun-neupane-academic-hub",
+      url: "https://github.com/arjun902",
     },
   ],
   certifications: [
@@ -174,23 +175,6 @@ export const profile: Profile = {
       year: "2018",
       description:
         "Awarded by Logitronix Nepal for a custom 16-bit microprocessor developed in VHDL and verified on FPGA.",
-    },
-  ],
-  snapshot: [
-    {
-      title: "Academic background",
-      description:
-        "MSc in Information and Communication Engineering, with distinction — Pulchowk Campus.",
-    },
-    {
-      title: "Teaching & mentoring",
-      description:
-        "BCA and CSIT lecturing, practical laboratories, assessment design and student projects.",
-    },
-    {
-      title: "Research & engineering",
-      description:
-        "Quantum state fidelity, FPGA processor design and space-system prototyping.",
     },
   ],
 };

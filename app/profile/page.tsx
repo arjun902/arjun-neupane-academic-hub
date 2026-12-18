@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { LinkedInLink } from "@/components/linkedin";
+import { spaceSchoolProject } from "@/content/projects";
 import { asset } from "@/content/site";
 import { PageShell } from "@/components/academic";
 import { pageMetadata } from "@/lib/metadata";
@@ -20,23 +22,25 @@ export default function Profile() {
         <div>
           <Image
             src={asset(profile.photo)}
-            width={260}
-            height={325}
+            width={1244}
+            height={1600}
+            priority
+            unoptimized
             alt="Arjun Neupane"
           />
-          <p className="mt-4 text-sm text-muted">{profile.location}</p>
-          <Link href="/contact" className="text-link">
-            Get in touch →
-          </Link>
+          <div>
+            <p className="mt-4 mb-3 text-sm text-muted">{profile.location}</p>
+            <LinkedInLink />
+          </div>
           <nav
             aria-label="Profile sections"
             className="mt-5 flex flex-col items-start text-sm"
           >
             {[
+              ["Awards & training", "recognition"],
               ["Education", "education"],
               ["Teaching experience", "teaching-experience"],
               ["Engineering experience", "engineering-experience"],
-              ["Recognition", "recognition"],
               ["Skills", "skills"],
               ["Certifications", "certifications"],
             ].map(([label, id]) => (
@@ -47,8 +51,24 @@ export default function Profile() {
           </nav>
         </div>
         <div className="prose">
-          <h2>Teaching, practice & inquiry</h2>
+          <h2>About me</h2>
           <p>{profile.summary}</p>
+          <section id="recognition">
+            <h2>Awards &amp; training</h2>
+            <article className="callout">
+              <p className="eyebrow">{spaceSchoolProject.period}</p>
+              <h3>{spaceSchoolProject.title}</h3>
+              <p>{spaceSchoolProject.institution}</p>
+              <p>{spaceSchoolProject.description}</p>
+            </article>
+            {profile.achievements.map((a) => (
+              <article className="callout" key={a.title}>
+                <p className="eyebrow">{a.year}</p>
+                <h3>{a.title}</h3>
+                <p>{a.description}</p>
+              </article>
+            ))}
+          </section>
           <section id="education">
             <h2>Academic background</h2>
             {profile.education.map((e) => (
@@ -81,21 +101,12 @@ export default function Profile() {
                         <strong>Subjects:</strong> {e.subjects.join(", ")}.
                       </p>
                     )}
-                    <p>{e.focus}</p>
+                    {!e.subjects && <p>{e.focus}</p>}
                   </article>
                 ))}
             </section>
           ))}
-          <section id="recognition">
-            <h2>Recognition</h2>
-            {profile.achievements.map((a) => (
-              <article className="callout" key={a.title}>
-                <p className="eyebrow">{a.year}</p>
-                <h3>{a.title}</h3>
-                <p>{a.description}</p>
-              </article>
-            ))}
-          </section>
+
           <section id="skills">
             <h2>Technical & teaching skills</h2>
             <div className="grid-two">
@@ -126,19 +137,7 @@ export default function Profile() {
                 )}
               </article>
             ))}
-            <a
-              href={profile.links.find((l) => l.label === "LinkedIn")!.url}
-              className="text-link"
-            >
-              View LinkedIn profile →
-            </a>
           </section>
-          <h2>Approach to learning</h2>
-          <p>
-            Connect concepts with implementation, use laboratory work to test
-            understanding, and support students in explaining their decisions
-            and evidence.
-          </p>
           <div className="actions">
             <Link className="btn btn-primary" href="/teaching">
               Teaching collections

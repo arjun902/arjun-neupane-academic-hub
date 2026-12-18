@@ -94,13 +94,13 @@ export function AuthGate({
   }
   if (state === "loading")
     return (
-      <main className="site-container py-16" aria-busy="true">
+      <main id="main-content" className="site-container py-16" aria-busy="true">
         Checking your account…
       </main>
     );
   if (state === "password")
     return (
-      <main className="site-container max-w-xl py-12">
+      <main id="main-content" className="site-container max-w-xl py-12">
         <p className="eyebrow">Secure your account</p>
         <h1 className="h2">Choose your own password</h1>
         <p className="my-4">
@@ -185,7 +185,10 @@ export function AuthGate({
     );
   if (state !== "ready")
     return (
-      <main className="site-container grid min-h-[55vh] place-items-center py-12">
+      <main
+        id="main-content"
+        className="site-container grid min-h-[55vh] place-items-center py-12"
+      >
         <section className="card max-w-lg">
           <p className="eyebrow">Instructor workspace</p>
           <h1 className="h2">

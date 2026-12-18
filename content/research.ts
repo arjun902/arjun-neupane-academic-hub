@@ -4,7 +4,7 @@ export const researchInterests: ResearchInterest[] = [
   {
     title: "Quantum computing",
     description:
-      "Quantum state fidelity and entanglement swapping, the subject of his MSc thesis at Pulchowk Campus.",
+      "Quantum state fidelity and entanglement swapping, the subject of my MSc thesis at Pulchowk Campus.",
   },
   {
     title: "FPGA & digital system design",
@@ -14,7 +14,7 @@ export const researchInterests: ResearchInterest[] = [
   {
     title: "Cybersecurity",
     description:
-      "Cryptography and defensive security concepts, connected to his CSIT teaching and practical learning materials.",
+      "Cryptography and defensive security concepts, connected to my CSIT teaching and practical learning materials.",
   },
   {
     title: "Computer networks",

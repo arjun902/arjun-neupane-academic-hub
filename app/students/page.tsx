@@ -1,3 +1,4 @@
+import { notices } from "@/content/notices";
 import Link from "next/link";
 import { PageShell, SectionHeading } from "@/components/academic";
 import { studentGuides, studentFaqs } from "@/content/students";
@@ -10,8 +11,8 @@ export const metadata = pageMetadata(
 export default function Students() {
   return (
     <PageShell
-      eyebrow="Learning & academic support"
-      title="Make your next step clearer."
+      eyebrow="Student resources"
+      title="Study & project guides"
       description="Practical guidance for studying, building projects and communicating your work."
     >
       <div className="actions mb-8">
@@ -19,11 +20,13 @@ export default function Students() {
           Course materials →
         </Link>
         <Link className="btn btn-secondary" href="/resources">
-          Find resources & past questions
+          Search resources
         </Link>
-        <Link className="text-link" href="/notices">
-          Academic notices →
-        </Link>
+        {notices.length > 0 && (
+          <Link className="text-link" href="/notices">
+            Academic notices →
+          </Link>
+        )}
       </div>
       <p className="callout text-sm">
         This is general study guidance. Your institution’s current rules, course

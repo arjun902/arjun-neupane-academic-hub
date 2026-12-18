@@ -42,37 +42,39 @@ export function PublicationList({ items }: { items: Publication[] }) {
   };
   return (
     <>
-      <div className="filters filter-grid">
-        {[
-          [
-            "Year",
-            year,
-            setYear,
-            [...new Set(items.map((p) => String(p.year)))].sort().reverse(),
-          ],
-          ["Type", type, setType, [...new Set(items.map((p) => p.type))]],
-          [
-            "Topic",
-            topic,
-            setTopic,
-            [...new Set(items.flatMap((p) => p.topics))],
-          ],
-        ].map(([label, value, set, options]) => (
-          <label key={label as string}>
-            {label as string}
-            <select
-              className="form-input"
-              value={value as string}
-              onChange={(e) => (set as (v: string) => void)(e.target.value)}
-            >
-              <option value="">All</option>
-              {(options as string[]).map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          </label>
-        ))}
-      </div>
+      {items.length > 1 && (
+        <div className="filters filter-grid">
+          {[
+            [
+              "Year",
+              year,
+              setYear,
+              [...new Set(items.map((p) => String(p.year)))].sort().reverse(),
+            ],
+            ["Type", type, setType, [...new Set(items.map((p) => p.type))]],
+            [
+              "Topic",
+              topic,
+              setTopic,
+              [...new Set(items.flatMap((p) => p.topics))],
+            ],
+          ].map(([label, value, set, options]) => (
+            <label key={label as string}>
+              {label as string}
+              <select
+                className="form-input"
+                value={value as string}
+                onChange={(e) => (set as (v: string) => void)(e.target.value)}
+              >
+                <option value="">All</option>
+                {(options as string[]).map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      )}
       <p role="status" className="my-4">
         {message ||
           shown.length + " scholarly record" + (shown.length === 1 ? "" : "s")}

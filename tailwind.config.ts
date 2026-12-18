@@ -9,18 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#26333D",
-        muted: "#56616B",
-        navy: "#14283F",
-        teal: "#176B65",
-        "teal-deep": "#176B65",
+        ink: "#283950",
+        muted: "#506078",
+        navy: "#102340",
+        teal: "#2057ce",
+        "teal-deep": "#2057ce",
         gold: "#B08D57",
-        line: "#DCDEDB",
-        paper: "#F8F7F3",
+        line: "#dfe6f0",
+        paper: "#f6f9fd",
       },
       fontFamily: {
         serif: ["Georgia", "Times New Roman", "serif"],
-        sans: ["Segoe UI", "Roboto", "Arial", "sans-serif"],
+        sans: ["Inter", "Segoe UI", "Arial", "sans-serif"],
       },
       boxShadow: {
         premium: "0 18px 45px rgba(18, 38, 63, 0.12)",

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 156" fill="none">
+  <defs>
+    <radialGradient id="bg" r=".72"><stop stop-color="#fcfaff"/><stop offset="1" stop-color="#e3dbff"/></radialGradient>
+    <radialGradient id="core" cx=".33" cy=".26" r=".78"><stop stop-color="#d9ccff"/><stop offset=".43" stop-color="#9266fa"/><stop offset="1" stop-color="#43209f"/></radialGradient>
+    <linearGradient id="ring" x2=".8" y2="1"><stop stop-color="#aa86fa"/><stop offset=".6" stop-color="#562abe"/><stop offset="1" stop-color="#8652ef"/></linearGradient>
+    <g id="orbit">
+      <ellipse rx="76" ry="24" stroke="white" stroke-width="5"/>
+      <ellipse rx="76" ry="24" stroke="url(#ring)" stroke-width="2.3"/>
+    </g>
+    <g id="electron"><circle r="10" fill="#b693ff" opacity=".32"/><circle r="6.5" fill="url(#core)"/></g>
+    <path id="wave" d="M-20 62Q35 12 96 64T239 76 410 92" stroke="#a087f9" stroke-width=".8"/>
+    <g id="waves"><use href="#wave"/><use href="#wave" transform="translate(0 7)"/><use href="#wave" transform="translate(0 14)"/><use href="#wave" transform="translate(0 21)"/></g>
+    <path id="star" d="M0-6 1-1 6 0 1 1 0 6-1 1-6 0-1-1Z" fill="#fff"/>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h380v156H0z"/>
+  <g opacity=".46"><use href="#waves"/><use href="#waves" transform="translate(380 156) scale(-1 -1)"/></g>
+  <g fill="#976aec"><circle cx="71" cy="29" r="2.5"/><circle cx="321" cy="122" r="2.5"/><circle cx="115" cy="118" r="2"/><circle cx="277" cy="31" r="2"/></g>
+  <use href="#star" x="97" y="49"/><use href="#star" x="290" y="95"/><use href="#star" x="334" y="38"/><use href="#star" x="40" y="108"/>
+  <g transform="translate(190 78) rotate(-11)">
+    <circle r="65" fill="#fff" opacity=".32"/>
+    <circle r="88" stroke="#fff" stroke-dasharray="3 4"/>
+    <use href="#orbit"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(120)"/>
+    <use href="#electron" y="-24" x="1" transform="rotate(125) translate(-61 10)"/>
+    <use href="#electron" x="73" y="-7"/><use href="#electron" transform="rotate(60) translate(60 -15)"/>
+    <circle r="19" fill="#b996ff" opacity=".44"/><circle r="15" fill="url(#core)"/>
+  </g>
+</svg>

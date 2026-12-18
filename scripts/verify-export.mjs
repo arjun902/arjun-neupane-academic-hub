@@ -38,8 +38,15 @@ for (const file of htmlFiles) {
     failures.push(
       `${relative(outputRoot, file)} contains an unfinished placeholder`,
     );
-  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g))
+  // Next emits a preconnect to the origin, which is independent of the project path.
+  const markup = html.replace(/<link\b[^>]*\brel="preconnect"[^>]*>/gi, "");
+  for (const match of markup.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (match[1].startsWith("#") && !html.includes(`id="${match[1].slice(1)}"`))
+      failures.push(
+        `Missing local anchor ${match[1]} in ${relative(outputRoot, file)}`,
+      );
     refs.add(match[1]);
+  }
 }
 
 // A locally inspected GitHub Pages export may no longer have the build-time
@@ -51,7 +58,11 @@ const inferredBasePath = [...refs]
 const basePath = configuredBasePath || inferredBasePath || "";
 
 for (const ref of refs) {
-  if (!ref.startsWith("/") || (basePath && !ref.startsWith(basePath))) continue;
+  if (!ref.startsWith("/")) continue;
+  if (basePath && !ref.startsWith(basePath + "/") && ref !== basePath) {
+    failures.push(`Link outside the Pages base path: ${ref}`);
+    continue;
+  }
   const withoutBase = basePath ? ref.slice(basePath.length) : ref;
   const clean = decodeURIComponent(withoutBase.split(/[?#]/, 1)[0]).replace(
     /^\/+/,
@@ -65,12 +76,23 @@ for (const ref of refs) {
           join(outputRoot, `${clean}.html`),
         ]
     : [join(outputRoot, "index.html")];
-  if (!candidates.some(existsSync))
-    failures.push(`Missing export target for ${ref}`);
+  const target = candidates.find(existsSync);
+  if (!target) failures.push(`Missing export target for ${ref}`);
+  const fragment = ref.split("#")[1];
+  if (
+    fragment &&
+    target?.endsWith(".html") &&
+    !readFileSync(target, "utf8").includes(
+      `id="${decodeURIComponent(fragment)}"`,
+    )
+  )
+    failures.push(`Missing anchor for ${ref}`);
 }
 
 for (const file of outputFiles) {
   const rel = relative(outputRoot, file).replaceAll("\\", "/");
+  if (/__next\.[^/]+\/.+\.txt$/.test(rel))
+    failures.push(`Nested Next route payload will break prefetch: ${rel}`);
   if (
     (/\.(pdf|zip|docx?|pptx?|map)$/i.test(file) &&
       !approvedFiles.includes("/" + rel)) ||

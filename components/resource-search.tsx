@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { programmes } from "@/content/programmes";
+import { resources } from "@/content/resources";
 import { courses } from "@/content/courses";
 import { searchCollections, courseResources } from "@/lib/content";
 import { ResourceCard, EmptyState } from "./academic";
@@ -18,6 +19,19 @@ export function ResourceSearch() {
     semester,
     subject,
     type,
+  });
+  // Shared references should appear once, even when several programs teach the subject.
+  const subjects = courses.flatMap((course) => {
+    const matches = results.filter((o) => o.course.slug === course.slug);
+    if (!matches.length) return [];
+    const materials = new Set(
+      matches.flatMap((o) =>
+        courseResources(course.slug, o.program.slug, o.semester).filter(
+          (r) => !type || r.type === type,
+        ),
+      ),
+    );
+    return [{ course, matches, materials: Array.from(materials) }];
   });
   const reset = () => {
     setQuery("");
@@ -101,17 +115,16 @@ export function ResourceSearch() {
             >
               <option value="">All types</option>
               {[
-                "Notes",
-                "Slides",
-                "Lab",
-                "Assignment",
-                "Past questions",
-                "Syllabus",
-                "Sample code",
-                "Reference",
-              ].map((t) => (
-                <option key={t}>{t}</option>
-              ))}
+                ...new Set(
+                  resources
+                    .filter((r) => r.status === "published")
+                    .map((r) => r.type),
+                ),
+              ]
+                .sort()
+                .map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
             </select>
           </label>
         </div>
@@ -124,22 +137,22 @@ export function ResourceSearch() {
         </button>
       </form>
       <p role="status" className="result-count">
-        {results.length} subject collection{results.length === 1 ? "" : "s"}{" "}
-        found
+        {subjects.length} subject{subjects.length === 1 ? "" : "s"} found
       </p>
-      {results.map((o) => (
-        <section key={o.path} className="mb-8">
-          <p className="eyebrow">
-            {o.program.shortName} · Semester {o.semester}
-          </p>
-          <h2 className="text-2xl">
-            <Link href={o.path}>{o.course.name} →</Link>
-          </h2>
-          {courseResources(o.course.slug, o.program.slug, o.semester)
-            .filter((r) => !type || r.type === type)
-            .map((r) => (
-              <ResourceCard key={r.id} resource={r} />
+      {subjects.map(({ course, matches, materials }) => (
+        <section key={course.slug} className="mb-10">
+          <h2 className="text-2xl">{course.name}</h2>
+          <div className="flex flex-wrap gap-x-5 mt-1">
+            {matches.map((o) => (
+              <Link className="text-link text-sm" key={o.path} href={o.path}>
+                {o.program.shortName}
+                {o.semester > 0 && ` · Semester ${o.semester}`} →
+              </Link>
             ))}
+          </div>
+          {materials.map((r) => (
+            <ResourceCard key={r.id} resource={r} />
+          ))}
         </section>
       ))}
       {!results.length && (

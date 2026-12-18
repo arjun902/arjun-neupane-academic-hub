@@ -8,6 +8,8 @@
 
 The original PDF is used as a local source, not copied into the public repository. Its telephone number is not published. The professional email is used on the Contact page. No personal records or credential secrets are included.
 
+The owner supplied `mine_photo.jpeg` for the public profile. The same file is used for Home, Profile and social previews. The December 2026 refresh uses the previously documented résumé and LinkedIn details because direct access to LinkedIn was unavailable. The Winter Space School participation in Russia and the National FPGA Competition award are separate records.
+
 ## Changes
 
 | Area           | Source-grounded update                                                                                                                                   |

@@ -42,7 +42,13 @@ export default async function Subject({ params }: Props) {
   if (!o) notFound();
   const c = o.course;
   const rs = courseResources(c.slug, o.program.slug, o.semester);
-  const types = [...new Set(rs.map((r) => r.type))];
+  const practice = rs.filter((r) =>
+    ["Assignment", "Lab", "Sample code"].includes(r.type),
+  );
+  const papers = rs.filter((r) => r.type === "Past questions");
+  const materials = rs.filter(
+    (r) => !practice.includes(r) && !papers.includes(r),
+  );
   return (
     <main id="main-content" className="site-container page-shell">
       <Breadcrumbs
@@ -65,36 +71,32 @@ export default async function Subject({ params }: Props) {
         <details open className="course-sidebar">
           <summary>On this page</summary>
           <nav aria-label="Subject sections">
-            <a href="#materials">Learning resources</a>
+            {(materials.length > 0 || !rs.length) && (
+              <a href="#materials">Learning resources</a>
+            )}
             <a href="#outline">Outline & topics</a>
-            <a href="#practice">Assignments & lab work</a>
-            <a href="#past-questions">Past questions</a>
+            {practice.length > 0 && (
+              <a href="#practice">Assignments & lab work</a>
+            )}
+            {papers.length > 0 && <a href="#past-questions">Past questions</a>}
+            <Link href="/students#labs">Lab report guide</Link>
             <Link href="/resources">Search all materials</Link>
           </nav>
         </details>
         <div className="course-content">
-          <section id="materials">
-            <h2>Learning resources</h2>
-            <p>
-              Open a resource below. External references are hosted by their
-              original publishers.
-            </p>
-            {types.map((type) => (
-              <div key={type} className="mt-6">
-                <h3>{type}</h3>
-                {rs
-                  .filter((r) => r.type === type)
-                  .map((r) => (
-                    <ResourceCard key={r.id} resource={r} />
-                  ))}
-              </div>
-            ))}
-            {!rs.length && (
-              <EmptyState title="Materials forthcoming">
-                No resources have been published for this subject yet.
-              </EmptyState>
-            )}
-          </section>
+          {(materials.length > 0 || !rs.length) && (
+            <section id="materials">
+              <h2>Learning resources</h2>
+              {materials.map((r) => (
+                <ResourceCard key={r.id} resource={r} />
+              ))}
+              {!rs.length && (
+                <EmptyState title="Materials forthcoming">
+                  No resources have been published for this subject yet.
+                </EmptyState>
+              )}
+            </section>
+          )}
           <section id="outline">
             <h2>Outline & study topics</h2>
             <p className="mb-5 text-muted">
@@ -110,11 +112,6 @@ export default async function Subject({ params }: Props) {
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  {rs
-                    .filter((r) => r.unit === u.id)
-                    .map((r) => (
-                      <ResourceCard key={r.id} resource={r} />
-                    ))}
                 </article>
               ))
             ) : (
@@ -124,36 +121,22 @@ export default async function Subject({ params }: Props) {
               </EmptyState>
             )}
           </section>
-          <section id="practice">
-            <h2>Assignments & lab work</h2>
-            {rs.filter(
-              (r) =>
-                r.type === "Assignment" ||
-                r.type === "Lab" ||
-                r.type === "Sample code",
-            ).length ? (
-              <p>Available practice materials are listed above.</p>
-            ) : (
-              <p>
-                Course-specific assignments and lab sheets have not been
-                published here yet.
-              </p>
-            )}
-            <Link href="/students#labs" className="text-link">
-              Read general lab and report guidance →
-            </Link>
-          </section>
-          <section id="past-questions">
-            <h2>Past questions</h2>
-            {rs.some((r) => r.type === "Past questions") ? (
-              <p>Published past papers are listed in the resources above.</p>
-            ) : (
-              <p>
-                No verified past question papers have been published for this
-                collection.
-              </p>
-            )}
-          </section>
+          {practice.length > 0 && (
+            <section id="practice">
+              <h2>Assignments & lab work</h2>
+              {practice.map((r) => (
+                <ResourceCard key={r.id} resource={r} />
+              ))}
+            </section>
+          )}
+          {papers.length > 0 && (
+            <section id="past-questions">
+              <h2>Past questions</h2>
+              {papers.map((r) => (
+                <ResourceCard key={r.id} resource={r} />
+              ))}
+            </section>
+          )}
         </div>
       </div>
     </main>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 156" fill="none">
+  <defs>
+    <radialGradient id="bg" r=".68"><stop stop-color="#fffcf4"/><stop offset="1" stop-color="#ffebc5"/></radialGradient>
+    <linearGradient id="gold"><stop stop-color="#cf730b"/><stop offset=".16" stop-color="#ffc449"/><stop offset=".31" stop-color="#ffe28a"/><stop offset=".55" stop-color="#ffbb33"/><stop offset=".9" stop-color="#e47909"/><stop offset="1" stop-color="#ffae0b"/></linearGradient>
+    <path id="leaf" d="M0 0Q-15-2-16-15-2-13 0 0" fill="#e79719"/>
+    <path id="spark" d="M0-7Q1-1 6 0 1 1 0 7-1 1-6 0-1-1Z" fill="#f7af27"/>
+    <g id="branch">
+      <path d="M152 132Q94 113 111 55" stroke="#e79719" stroke-width="1.5"/>
+      <use href="#leaf" transform="translate(110 62) rotate(53) scale(.84)"/>
+      <use href="#leaf" transform="translate(107 78) rotate(16)"/>
+      <use href="#leaf" transform="translate(108 82) rotate(78) scale(.85)"/>
+      <use href="#leaf" transform="translate(110 94) rotate(-6)"/>
+      <use href="#leaf" transform="translate(112 97) rotate(66)"/>
+      <use href="#leaf" transform="translate(118 109) rotate(-22)"/>
+      <use href="#leaf" transform="translate(121 111) rotate(52)"/>
+      <use href="#leaf" transform="translate(131 121) rotate(-40)"/>
+      <use href="#leaf" transform="translate(135 124) rotate(31)"/>
+      <use href="#leaf" transform="translate(149 131) rotate(-52)"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h380v156H0z"/>
+  <g stroke="#fff" opacity=".84"><circle cx="190" cy="92" r="83"/><circle cx="190" cy="92" r="105" stroke-dasharray="4 6"/><circle cx="190" cy="92" r="130"/></g>
+  <use href="#branch"/><use href="#branch" transform="translate(380) scale(-1 1)"/>
+  <use href="#spark" x="68" y="79"/><use href="#spark" x="97" y="24"/><use href="#spark" x="235" y="95"/><use href="#spark" x="251" y="22"/><use href="#spark" x="305" y="63"/>
+  <g fill="#efa31b"><circle cx="35" cy="114" r="2"/><circle cx="82" cy="46" r="2.4"/><circle cx="325" cy="24" r="2"/><circle cx="304" cy="115" r="2"/><circle cx="140" cy="87" r="2"/></g>
+  <ellipse cx="190" cy="137" rx="48" ry="4" fill="#c68622" opacity=".23"/>
+  <g stroke="#ba6507" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M159 35H135Q131 70 167 77L166 70Q143 65 142 42H159ZM221 35H245Q249 70 213 77L214 70Q237 65 238 42H221Z" fill="url(#gold)"/>
+    <path d="M183 87Q186 106 170 111V115H210V111Q194 106 197 87Z" fill="url(#gold)"/>
+    <path d="M156 28Q156 87 190 92 224 87 224 28Z" fill="url(#gold)"/>
+    <rect x="152" y="23" width="76" height="7" rx="3.5" fill="url(#gold)"/>
+    <path d="M190 40 195 51 207 52 198 61 201 73 190 67 179 73 182 61 173 52 185 51Z" fill="#fff3ba"/>
+    <path d="M167 115H213L216 133H164Z" fill="#593c35" stroke="#422820"/>
+    <path d="M166 116H213L214 120H165Z" fill="#926244" stroke="none"/>
+    <rect x="176" y="120" width="28" height="9" rx="1.5" fill="url(#gold)"/>
+    <rect x="161" y="132" width="58" height="5" rx="1.5" fill="#372329" stroke="#372329"/>
+  </g>
+  <path d="M164 35q0 20 7 32m-9-41h21" stroke="#fff6c1" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

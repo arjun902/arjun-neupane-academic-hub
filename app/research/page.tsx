@@ -1,20 +1,49 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { researchInterests, researchProjects } from "@/content/research";
 import { PageShell, SectionHeading } from "@/components/academic";
 import { pageMetadata } from "@/lib/metadata";
+
 export const metadata = pageMetadata(
-  "Research & supervision",
-  "Quantum information research, FPGA processor design, space-system projects and student supervision.",
+  "Research & projects",
+  "Quantum information research, FPGA processor design, space systems and student supervision.",
   "/research",
 );
 export default function Research() {
   return (
     <PageShell
-      eyebrow="Inquiry & scholarship"
-      title="Questions that connect theory and practice."
-      description="Research interests across computing and engineering, with an emphasis on clear questions, practical investigation and student learning."
+      eyebrow="Research"
+      title="Research & engineering projects"
+      description="My research focuses on quantum information. I’ve also designed hardware for a processor and a stratospheric balloon payload."
     >
-      <SectionHeading title="Areas of interest" />
+      <section id="projects" className="mb-12">
+        <SectionHeading
+          title="Selected work"
+          href="/publications"
+          linkText="Thesis & publications"
+        />
+        {researchProjects.map((p) => (
+          <article className="project" key={p.id} id={p.id}>
+            <div>
+              <p className="eyebrow">{p.status}</p>
+              <p className="text-sm text-muted">{p.period}</p>
+            </div>
+            <div>
+              <h3>{p.title}</h3>
+              <p className="text-sm font-medium text-teal my-3">
+                {p.institution}
+              </p>
+              <p>{p.description}</p>
+              {p.id === "thesis" && (
+                <Link className="text-link text-sm" href="/publications">
+                  Cite this thesis <ArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+      <SectionHeading title="Research interests" />
       <div className="research-list">
         {researchInterests.map((r) => (
           <article key={r.title}>
@@ -23,64 +52,18 @@ export default function Research() {
           </article>
         ))}
       </div>
-      <section id="projects" className="section">
-        <SectionHeading title="Selected thesis & engineering projects" />
-        {researchProjects.map((p) => (
-          <article className="card mb-6" key={p.title}>
-            <p className="eyebrow">{p.status}</p>
-            <h3>{p.title}</h3>
-            {p.period && (
-              <p className="text-sm">
-                {p.period}
-                {p.institution ? ` · ${p.institution}` : ""}
-              </p>
-            )}
-            <p>{p.description}</p>
-            {p.url && (
-              <a className="text-link" href={p.url}>
-                View project →
-              </a>
-            )}
-          </article>
-        ))}
-        <div className="prose">
-          <h2>Student supervision & mentoring</h2>
-          <p>
-            Student support includes shaping a project question, choosing an
-            achievable scope, planning implementation and evaluating results. A
-            useful starting point is a short proposal describing your question,
-            current progress and the kind of feedback you need.
-          </p>
-          <h3>Approach & methods</h3>
-          <p>
-            Match the method to the question: a simulation for a well-defined
-            model, a prototype for a practical idea, or an experiment with
-            explicit comparison criteria. Record assumptions and make the work
-            reproducible.
-          </p>
-          <h3>Writing & presenting</h3>
-          <p>
-            Explain the motivation, distinguish your contribution from prior
-            work and support conclusions with evidence. Prepare to discuss
-            limitations as carefully as results.
-          </p>
-          <Link href="/students#research" className="text-link">
-            Student research checklist →
-          </Link>
-        </div>
-      </section>
-      <div className="callout">
-        <h2 className="text-2xl">Academic collaboration</h2>
+      <div className="callout mt-8">
+        <h2 className="text-2xl">Project mentoring</h2>
         <p>
-          For a research or mentoring conversation, share the topic, context,
-          available evidence and a focused proposal.
+          Send me your research question, what you’ve tried, and the specific
+          decision you need help with.
         </p>
         <div className="actions">
           <Link href="/contact" className="btn btn-secondary">
-            Start a conversation
+            Get in touch
           </Link>
-          <Link href="/publications" className="text-link">
-            Publication record →
+          <Link href="/students#research" className="text-link">
+            Research checklist →
           </Link>
         </div>
       </div>
